@@ -1,0 +1,374 @@
+:root {
+  --verde: #93BF2C;
+  --verde-oscuro: #5b7f12;
+  --gris: #4d4d4d;
+  --gris-claro: #f3f5f0;
+  --borde: #dcdcdc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--gris);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* encabezado */
+header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 18px;
+  border-bottom: 4px solid var(--verde);
+  background: white;
+}
+
+header .logo {
+  height: 52px;
+}
+
+header .logo78 {
+  height: 52px;
+}
+
+.titulo h1 {
+  font-size: 18px;
+  margin: 0;
+  color: #333;
+}
+
+.titulo p {
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+nav button {
+  border: 1px solid var(--borde);
+  background: white;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: var(--gris);
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+nav button.activa {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: white;
+  font-weight: bold;
+}
+
+nav .ayuda {
+  width: 32px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+}
+
+/* panel lateral */
+#panel {
+  width: 310px;
+  overflow-y: auto;
+  padding: 8px 14px;
+  border-right: 1px solid var(--borde);
+  font-size: 13.5px;
+  background: white;
+}
+
+#panel h2 {
+  font-size: 15px;
+  color: var(--verde-oscuro);
+  margin: 10px 0;
+}
+
+details {
+  border-bottom: 1px solid var(--borde);
+  padding: 6px 0;
+}
+
+summary {
+  font-weight: bold;
+  color: var(--verde-oscuro);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.capa {
+  margin: 6px 0 6px 6px;
+}
+
+.capa label {
+  cursor: pointer;
+}
+
+.capa .opacidad {
+  display: block;
+  width: 150px;
+  margin: 3px 0 0 22px;
+  accent-color: var(--verde);
+}
+
+#buscarZona {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+  border: 1px solid var(--borde);
+}
+
+.tarjeta {
+  padding: 7px 9px;
+  margin-bottom: 6px;
+  background: var(--gris-claro);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tarjeta:hover {
+  background: #e3ecd2;
+}
+
+.tarjeta span {
+  font-size: 12px;
+}
+
+#mapa {
+  flex: 1;
+}
+
+/* leyenda */
+.leyenda {
+  background: white;
+  padding: 8px 10px;
+  max-width: 250px;
+  max-height: 60vh;
+  overflow-y: auto;
+  font-size: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  border-radius: 3px;
+}
+
+.leyenda .item {
+  margin-bottom: 8px;
+}
+
+.rampa {
+  height: 10px;
+  margin-top: 4px;
+}
+
+.marcas {
+  display: flex;
+  justify-content: space-between;
+}
+
+.unidad {
+  text-align: center;
+}
+
+.clase {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+.clase > span {
+  display: inline-block;
+  width: 16px;
+  height: 11px;
+}
+
+.clase .linea {
+  width: 26px;
+  height: 0;
+  border-top: 2px solid;
+}
+
+.clase .punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #333;
+  background: white;
+}
+
+.nota {
+  font-size: 11px;
+  color: #666;
+  margin-top: 3px;
+}
+
+/* etiquetas */
+.etiqueta-estacion {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-weight: bold;
+  font-size: 11px;
+  text-shadow: 0 0 3px white, 0 0 3px white;
+}
+
+.etiqueta-pueblo {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-size: 10.5px;
+  color: #333;
+  text-shadow: 0 0 2px white, 0 0 2px white;
+}
+
+.etiqueta-estacion::before,
+.etiqueta-pueblo::before {
+  display: none;
+}
+
+.lejos .etiqueta-pueblo,
+.lejos .pueblo {
+  display: none;
+}
+
+.tabla {
+  border-collapse: collapse;
+  margin: 5px 0;
+  font-size: 12px;
+  width: 100%;
+}
+
+.tabla th {
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+  padding: 2px 5px;
+  text-align: left;
+}
+
+.tabla td {
+  padding: 2px 5px;
+  border-bottom: 1px solid #eee;
+}
+
+/* ficha */
+#ficha {
+  position: absolute;
+  top: 10px;
+  left: 320px;
+  width: 380px;
+  max-height: calc(100% - 20px);
+  overflow-y: auto;
+  background: white;
+  padding: 12px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  font-size: 13px;
+}
+
+#ficha img {
+  width: 100%;
+  margin: 6px 0;
+}
+
+.rotulo {
+  margin: 2px 0;
+}
+
+.cerrar {
+  float: right;
+  border: none;
+  background: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--gris);
+}
+
+/* ventanas */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.modal .caja {
+  background: white;
+  max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 18px 24px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.modal h2 {
+  margin-top: 0;
+  color: var(--verde-oscuro);
+}
+
+#referencias p {
+  padding-left: 1.27cm;
+  text-indent: -1.27cm;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+@media (max-width: 800px) {
+  header {
+    flex-wrap: wrap;
+  }
+
+  .logo78 {
+    display: none;
+  }
+
+  main {
+    flex-direction: column-reverse;
+  }
+
+  #panel {
+    width: 100%;
+    height: 40%;
+  }
+
+  #ficha {
+    left: 10px;
+    width: calc(100% - 20px);
+  }
+}
+
+.leaflet-control-layers-toggle {
+  background-image: none !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: var(--gris);
+  text-decoration: none;
+}
+
+.leaflet-control-layers-toggle::after {
+  content: "Mapa base";
+}

@@ -1,20 +1,7 @@
-# 🌍 GeoPortal - Geoscientific Information Platform  
+# Geoportal río Suárez
 
-## 📌 Description  
-GeoPortal is a platform designed to store, manage, and visualize information related to **geology**, **geophysics**, and related disciplines. Its purpose is to facilitate access to relevant data for **researchers, students, and professionals**, providing interactive tools for geoscientific data exploration and analysis.  
+Mapa web con los resultados del trabajo de grado sobre deformación superficial en la cuenca media y baja del río Suárez (InSAR y GNSS), Geología UIS.
 
-## 🚀 Features  
-✅ **Data Storage:** Centralized repository for geological and geophysical data.  
-✅ **Interactive Visualization:** Dynamic maps and GIS integration.  
-✅ **Advanced Search:** Filters to find specific information.  
-✅ **Collaboration:** Space for researchers to share information.  
-✅ **Data Export:** Download in multiple formats (**CSV, GeoJSON, etc.**).  
+Página: https://sairgranada.github.io/geoportal/
 
-
-## 📧 Contact  
-For more information or suggestions, you can contact us at:  
-📩 **Adrian Perez:** [aapm132630@gmail.com](mailto:aapm132630@gmail.com)  
-📩 **Sair Granada:** [sairgranada@gmail.com](mailto:sairgranada@gmail.com)  
-
-## 📜 License  
-🔒 This project is licensed under **Adrian Perez and Sair Granada**, students of the **School of Geology at the Industrial University of Santander**. 🌎  
+Los datos salen del repositorio [deformacion-insar-gnss-rio-suarez](https://github.com/sairgranada/deformacion-insar-gnss-rio-suarez). El mapa usa [Leaflet](https://leafletjs.com/).

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geoportal río Suárez</title>
+  <link rel="stylesheet" href="lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo_uis.png" alt="Universidad Industrial de Santander" class="logo">
+    <div class="titulo">
+      <h1>Deformación superficial asociada a movimientos en masa</h1>
+      <p>Cuenca media y baja del río Suárez, InSAR y GNSS, 2022 a 2025</p>
+    </div>
+    <nav>
+      <button class="pestana activa" data-vista="capas">Capas</button>
+      <button class="pestana" data-vista="zonas">Zonas críticas</button>
+      <button class="pestana" data-vista="estaciones">Estaciones</button>
+      <button id="btnReferencias">Referencias</button>
+      <button id="btnAyuda" class="ayuda">?</button>
+    </nav>
+    <img src="img/logo_78.png" alt="78 años UIS" class="logo78">
+  </header>
+
+  <main>
+    <aside id="panel">
+      <div id="vista-capas" class="vista"></div>
+
+      <div id="vista-zonas" class="vista oculto">
+        <h2>Zonas críticas</h2>
+        <input type="text" id="buscarZona" placeholder="Buscar por zona, municipio o sector">
+        <div id="listaZonas"></div>
+      </div>
+
+      <div id="vista-estaciones" class="vista oculto">
+        <h2>Estaciones GNSS</h2>
+        <div id="listaEstaciones"></div>
+      </div>
+    </aside>
+
+    <div id="mapa"></div>
+
+    <section id="ficha" class="oculto">
+      <button id="cerrarFicha" class="cerrar">×</button>
+      <div id="contenidoFicha"></div>
+    </section>
+  </main>
+
+  <div id="modalAyuda" class="modal oculto">
+    <div class="caja">
+      <button class="cerrar">×</button>
+      <h2>Cómo usar el geoportal</h2>
+      <p>En la pestaña Capas se prenden y se apagan las capas de la tesis, agrupadas por tema. Cada capa activa muestra su leyenda en la esquina del mapa y tiene su control de opacidad.</p>
+      <p>Al hacer clic en el mapa se consultan los valores de las capas activas en ese punto (velocidad, incertidumbre, susceptibilidad, cobertura y lluvia).</p>
+      <p>La velocidad está en la línea de vista del satélite (LOS), en mm/año. Los valores positivos (azul) indican que el terreno se acerca al satélite y los negativos (rojo), que se aleja. La referencia es la estación OAMU. La velocidad local es la velocidad LOS menos la componente regional.</p>
+      <p>Las flechas de las estaciones son la velocidad horizontal respecto a la placa Suramericana, solo en las estaciones con registro de más de 2,5 años.</p>
+      <p>En Zonas críticas están las 36 zonas priorizadas por su velocidad, la calidad de la serie, la amenaza y los elementos expuestos, con su ficha.</p>
+    </div>
+  </div>
+
+  <div id="modalReferencias" class="modal oculto">
+    <div class="caja">
+      <button class="cerrar">×</button>
+      <h2>Referencias</h2>
+      <div id="referencias">
+        <p>Agafonkin, V. (2023). <i>Leaflet</i> (Versión 1.9.4) [Software]. https://leafletjs.com</p>
+        <p>Altamimi, Z., Métivier, L., Rebischung, P., Collilieux, X., Chanard, K. y Barnoud, J. (2023). ITRF2020 plate motion model. <i>Geophysical Research Letters, 50</i>(24), Artículo e2023GL106373. https://doi.org/10.1029/2023GL106373</p>
+        <p>Barra, A., Solari, L., Béjar-Pizarro, M., Monserrat, O., Bianchini, S., Herrera, G., Crosetto, M., Sarro, R., González-Alonso, E., Mateos, R. M., Ligüerzana, S., López, C. y Moretti, S. (2017). A methodology to detect and update active deformation areas based on Sentinel-1 SAR images. <i>Remote Sensing, 9</i>(10), Artículo 1002. https://doi.org/10.3390/rs9101002</p>
+        <p>Copernicus Sentinel-1. (2022-2026). <i>Sentinel-1 Interferometric Wide Swath SLC products</i> [Conjunto de datos]. European Space Agency.</p>
+        <p>Corporación Autónoma Regional de Cundinamarca. (2021). <i>Cuencas y subcuencas a escala 1:25.000 en la jurisdicción CAR</i> [Conjunto de datos]. https://datosgeograficos.car.gov.co</p>
+        <p>European Space Agency. (2024). <i>Copernicus Global Digital Elevation Model</i> [Conjunto de datos]. https://doi.org/10.5270/ESA-c5d3d65</p>
+        <p>Funk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J., Shukla, S., Husak, G., Rowland, J., Harrison, L., Hoell, A. y Michaelsen, J. (2015). The climate hazards infrared precipitation with stations: A new environmental record for monitoring extremes. <i>Scientific Data, 2</i>, Artículo 150066. https://doi.org/10.1038/sdata.2015.66</p>
+        <p>GeoNames. (2026). <i>Colombia</i> [Conjunto de datos]. https://www.geonames.org</p>
+        <p>Hogenson, K., Kristenson, H., Kennedy, J., Johnston, A., Rine, J., Logan, T., Zhu, J., Williams, F., Herrmann, J., Smale, J. y Meyer, F. (2026). <i>Hybrid Pluggable Processing Pipeline (HyP3)</i> [Software]. Zenodo. https://doi.org/10.5281/zenodo.4646138</p>
+        <p>Lee, S. y Pradhan, B. (2007). Landslide hazard mapping at Selangor, Malaysia using frequency ratio and logistic regression models. <i>Landslides, 4</i>(1), 33-41. https://doi.org/10.1007/s10346-006-0047-y</p>
+        <p>Natural Earth. (2022). <i>Admin 1: States, provinces</i> (Versión 5.1.2) [Conjunto de datos]. https://www.naturalearthdata.com</p>
+        <p>Nevada Geodetic Laboratory. (2026). <i>GNSS time series, IGS20 solution</i> [Conjunto de datos]. University of Nevada, Reno. https://geodesy.unr.edu/</p>
+        <p>Santamaría-Gómez, A. (2019). SARI: Interactive GNSS position time series analysis software. <i>GPS Solutions, 23</i>(2), Artículo 52. https://doi.org/10.1007/s10291-019-0846-y</p>
+        <p>Yunjun, Z., Fattahi, H. y Amelung, F. (2019). Small baseline InSAR time series analysis: Unwrapping error correction and noise reduction. <i>Computers &amp; Geosciences, 133</i>, Artículo 104331. https://doi.org/10.1016/j.cageo.2019.104331</p>
+        <p>Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.-E., Xu, P., Ramoino, F. y Arino, O. (2022). <i>ESA WorldCover 10 m 2021 v200</i> [Conjunto de datos]. Zenodo. https://doi.org/10.5281/zenodo.7254221</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/leaflet/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+  <script src="js/capas.js"></script>
+  <script src="js/mapa.js"></script>
+</body>
+</html>
