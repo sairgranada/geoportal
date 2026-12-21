@@ -28,21 +28,6 @@ function puntos(fechas, valores) {
   return lista;
 }
 
-// recta con la velocidad dada que pasa por el centro de los datos
-function tendencia(datos, velocidad) {
-  let sx = 0;
-  let sy = 0;
-  datos.forEach(function (p) {
-    sx += p.x;
-    sy += p.y;
-  });
-  const mx = sx / datos.length;
-  const my = sy / datos.length;
-  const x0 = datos[0].x;
-  const x1 = datos[datos.length - 1].x;
-  return [{ x: x0, y: my + velocidad * (x0 - mx) }, { x: x1, y: my + velocidad * (x1 - mx) }];
-}
-
 function limpiarGraficas() {
   graficas.forEach(function (g) { g.destroy(); });
   graficas = [];
@@ -62,7 +47,7 @@ function panel(titulo, series, rangoX) {
       maintainAspectRatio: false,
       parsing: false,
       plugins: {
-        title: { display: true, text: titulo, align: "start", color: "#14293b", font: { size: 12, weight: "bold" },
+        title: { display: true, text: titulo, align: "start", color: "#3c3c3b", font: { size: 12, weight: "bold" },
           padding: { top: 2, bottom: 2 } },
         legend: { position: "top", align: "end", labels: { usePointStyle: true, font: { size: 11 }, generateLabels: simbolos } },
         tooltip: {

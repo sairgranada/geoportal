@@ -37,6 +37,14 @@ const GRUPOS = [
     ]
   },
   {
+    nombre: "Planchas de deformación superficial",
+    capas: [
+      { id: "planchas", nombre: "Planchas a escala 1:100 000 (Apéndice D)", tipo: "planchas", desc: "Clic en un cuadro para abrir la plancha de deformación superficial",
+        leyenda: { tipo: "linea", color: "#5b7f12" },
+        nota: "Planchas de la deformación superficial sobre el corte de planchas 1:100 000 del IGAC que cubre la cuenca (Apéndice D)." }
+    ]
+  },
+  {
     nombre: "Deformación InSAR",
     capas: [
       { id: "vel_desc", nombre: "Velocidad LOS descendente", tipo: "raster", desc: "Velocidad media en la línea de vista, órbita 69, 2022 a 2026", escala: 10, unidad: "mm/año", inicial: true,
@@ -74,10 +82,10 @@ const GRUPOS = [
       { id: "simma", nombre: "Movimientos en masa del SIMMA", tipo: "simma", desc: "Movimientos en masa inventariados por el SGC",
         leyenda: { tipo: "puntos", clases: Object.entries(COLOR_SIMMA) },
         nota: "Servicio Geológico Colombiano (2026)." },
-      { id: "amenaza", nombre: "Amenaza por movimientos en masa", tipo: "raster", desc: "Zonificación de amenaza del SGC a escala 1:100.000", escala: 1, unidad: "",
+      { id: "amenaza", nombre: "Amenaza por movimientos en masa", tipo: "raster", desc: "Zonificación de amenaza del SGC a escala 1:100 000", escala: 1, unidad: "",
         clases: ["", "Baja", "Media", "Alta", "Muy alta"],
         leyenda: { tipo: "clases", clases: CLASES_AMENAZA },
-        nota: "Escala 1:100.000 (Servicio Geológico Colombiano, 2017)." },
+        nota: "Escala 1:100 000 (Servicio Geológico Colombiano, 2017)." },
       { id: "suscep", nombre: "Susceptibilidad por razón de frecuencia", tipo: "raster", desc: "Susceptibilidad calculada con las zonas de deformación", escala: 1, unidad: "",
         clases: ["", "Baja", "Media", "Alta", "Muy alta"],
         leyenda: { tipo: "clases", clases: CLASES_AMENAZA },
@@ -87,10 +95,9 @@ const GRUPOS = [
   {
     nombre: "Geología y sismicidad",
     capas: [
-      { id: "geologia", nombre: "Unidades geológicas", tipo: "geologia", desc: "Unidades del Mapa Geológico de Colombia",
-        leyenda: { tipo: "clases", clases: [["#FFF5A0", "Cuaternario"], ["#FFE34D", "Neógeno"], ["#FDB46C", "Paleógeno"],
-          ["#A6D84A", "Cretácico Superior"], ["#7FC64E", "Cretácico Inferior"], ["#42AED0", "Jurásico"]] },
-        nota: "Mapa Geológico de Colombia 2023 (Servicio Geológico Colombiano, 2023)." },
+      { id: "geologia", nombre: "Unidades geológicas", tipo: "geologia", desc: "Geología 1:25.000 del POMCA del río Medio y Bajo Suárez",
+        leyenda: { tipo: "clases", clases: [["#FEF2E0", "Qal aluvión"], ["#FEF2E0", "Qfl depósito fluviotorrencial"], ["#FEF2E0", "Qt terraza aluvial"], ["#FFF2AE", "Qa abanico aluvial"], ["#FFF2AE", "Qc depósito coluvial"], ["#FFF2AE", "Qtr travertino"], ["#FDB46C", "E2r Formación Regadera"], ["#FDA75F", "E1b Formación Bogotá"], ["#FDA75F", "E1c Formación Cacho"], ["#F2FA8C", "KTg Formación Guaduas"], ["#E6F47F", "Kg1 Formación Labor y Tierna"], ["#E6F47F", "Kg2 Formación Plaeners"], ["#CCE968", "Kscn Formación Conejo"], ["#BFE35D", "Kss Formación Simijaca"], ["#BFE35D", "Ksf Formación Frontera"], ["#B3DE53", "Ksch Formación Churuvita"], ["#CCEA97", "Kis Formación Simití"], ["#BFE48A", "Kit Formación Tablazo"], ["#B3DF7F", "Kip Formación Paja"], ["#A6D975", "Kir Formación Rosablanca"], ["#99D36A", "Kiri Formación Ritoque"], ["#99D36A", "Kic Formación Cumbre"], ["#8CCD60", "Kita Formación Tambor"], ["#B3E3EE", "Jar Formación Arcabuco"], ["#B3E3EE", "Jg Formación Girón"], ["#80CFD8", "Jru Formación Rusia"], ["#80CFD8", "Jlm Formación Montebel"], ["#BD8CC3", "TrJp Formación Palermo"]] },
+        nota: "POMCA del río Medio y Bajo Suárez (CAR, 2018), con los colores de la escala cronoestratigráfica que usa el Servicio Geológico Colombiano." },
       { id: "fallas", nombre: "Fallas", tipo: "fallas", desc: "Trazos de falla del SGC",
         leyenda: { tipo: "linea", color: "#b30000" },
         nota: "Servicio Geológico Colombiano (2023)." },

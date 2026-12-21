@@ -17,7 +17,7 @@
       <p>Movimientos en masa con InSAR y GNSS, cuenca media y baja, Santander y Boyacá</p>
     </div>
     <div class="buscador">
-      <input type="text" id="buscar" placeholder="Buscar zona (ZDA-005), estación o municipio" list="opcionesBusqueda">
+      <input type="text" id="buscar" placeholder="Buscar municipio" list="opcionesBusqueda">
       <datalist id="opcionesBusqueda"></datalist>
     </div>
   </header>
@@ -40,9 +40,9 @@
         <svg viewBox="0 0 24 24"><path d="M12 3 21 20H3L12 3Zm0 4.5L6.4 18h11.2L12 7.5Z"/></svg>
         <span>GNSS</span>
       </button>
-      <button class="herramienta" data-vista="documento" title="Anexos">
+      <button class="herramienta" data-vista="documento" title="Apéndices del documento">
         <svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6V2Zm7 1.5V9h5.5L13 3.5ZM8.5 12v1.5h9V12h-9Zm0 3.5V17h9v-1.5h-9Zm0 3.5v1.5h6V19h-6Z"/></svg>
-        <span>Anexos</span>
+        <span>Apéndices</span>
       </button>
       <button class="herramienta" data-vista="info" title="Acerca del trabajo">
         <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2v6Zm0-8h-2V7h2v2Z"/></svg>
@@ -92,6 +92,7 @@
           <p>Barra, A., Solari, L., Béjar-Pizarro, M., Monserrat, O., Bianchini, S., Herrera, G., Crosetto, M., Sarro, R., González-Alonso, E., Mateos, R. M., Ligüerzana, S., López, C. y Moretti, S. (2017). A methodology to detect and update active deformation areas based on Sentinel-1 SAR images. <i>Remote Sensing, 9</i>(10), Artículo 1002. https://doi.org/10.3390/rs9101002</p>
           <p>Blewitt, G. y Lavallée, D. (2002). Effect of annual signals on geodetic velocity. <i>Journal of Geophysical Research: Solid Earth, 107</i>(B7), 2145. https://doi.org/10.1029/2001JB000570</p>
           <p>Copernicus Sentinel-1. (2022-2026). <i>Sentinel-1 Interferometric Wide Swath SLC products</i> [Conjunto de datos]. European Space Agency.</p>
+          <p>Corporación Autónoma Regional de Cundinamarca. (2018). <i>Plan de Ordenación y Manejo de la Cuenca Hidrográfica del Río Medio y Bajo Suárez: geodatabase temática vectorial</i> [Conjunto de datos]. Resolución CAR 2365 de 2018. https://www.car.gov.co/vercontenido/93</p>
           <p>Corporación Autónoma Regional de Cundinamarca. (2021). <i>Cuencas y subcuencas a escala 1:25.000 en la jurisdicción CAR</i> [Conjunto de datos]. https://datosgeograficos.car.gov.co</p>
           <p>European Space Agency. (2024). <i>Copernicus Global Digital Elevation Model</i> [Conjunto de datos]. https://doi.org/10.5270/ESA-c5d3d65</p>
           <p>Funk, C., Peterson, P., Landsfeld, M., Pedreros, D., Verdin, J., Shukla, S., Husak, G., Rowland, J., Harrison, L., Hoell, A. y Michaelsen, J. (2015). The climate hazards infrared precipitation with stations: A new environmental record for monitoring extremes. <i>Scientific Data, 2</i>, Artículo 150066. https://doi.org/10.1038/sdata.2015.66</p>
@@ -144,5 +145,10 @@
   <script src="js/capas.js"></script>
   <script src="js/graficas.js"></script>
   <script src="js/mapa.js"></script>
+  <script src="js/leyenda.js"></script>
+  <script src="js/consulta.js"></script>
+  <script src="js/fichas.js"></script>
+  <script src="js/panel.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>

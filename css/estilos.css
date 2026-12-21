@@ -1,6 +1,6 @@
 :root {
-  --azul: #14293b;
-  --azul-medio: #1f3b54;
+  --oscuro: #3c3c3b;
+  --gris-claro: #f2f2f2;
   --verde: #93BF2C;
   --verde-oscuro: #5b7f12;
   --texto: #2f3a45;
@@ -30,9 +30,9 @@ header {
   gap: 16px;
   height: 62px;
   padding: 0 16px 0 0;
-  background: var(--azul);
-  color: white;
-  border-bottom: 3px solid var(--verde);
+  background: white;
+  color: var(--oscuro);
+  border-bottom: 4px solid var(--verde);
 }
 
 .marca {
@@ -56,7 +56,7 @@ header {
 .titulo p {
   font-size: 12px;
   margin: 3px 0 0;
-  color: #c9d3dc;
+  color: var(--gris);
 }
 
 .buscador {
@@ -66,7 +66,7 @@ header {
 .buscador input {
   width: 320px;
   padding: 8px 12px;
-  border: none;
+  border: 1px solid var(--borde);
   border-radius: 3px;
   font-size: 13px;
 }
@@ -80,7 +80,8 @@ main {
 /* barra de herramientas */
 #barra {
   width: 68px;
-  background: var(--azul-medio);
+  background: var(--gris-claro);
+  border-right: 1px solid var(--borde);
   display: flex;
   flex-direction: column;
   padding-top: 6px;
@@ -89,7 +90,7 @@ main {
 .herramienta {
   border: none;
   background: none;
-  color: #c9d3dc;
+  color: #555555;
   padding: 10px 0;
   cursor: pointer;
   display: flex;
@@ -107,14 +108,14 @@ main {
 }
 
 .herramienta:hover {
-  color: white;
-  background: rgba(255, 255, 255, 0.06);
+  color: var(--oscuro);
+  background: #e6e6e6;
 }
 
 .herramienta.activa {
-  color: white;
+  color: var(--verde-oscuro);
   border-left-color: var(--verde);
-  background: rgba(255, 255, 255, 0.1);
+  background: white;
 }
 
 /* panel */
@@ -417,7 +418,7 @@ main {
   text-shadow: 0 0 3px white, 0 0 3px white, 0 0 3px white;
   font-weight: bold;
   font-size: 11px;
-  color: var(--azul);
+  color: var(--oscuro);
 }
 
 .etiqueta-estacion::before {
@@ -567,7 +568,7 @@ main {
   margin-top: 6px;
   padding: 7px 12px;
   border: none;
-  background: var(--azul-medio);
+  background: var(--verde-oscuro);
   color: white;
   cursor: pointer;
   border-radius: 3px;
@@ -575,7 +576,7 @@ main {
 }
 
 .boton:hover {
-  background: var(--azul);
+  background: var(--oscuro);
 }
 
 #visorFicha {
@@ -645,7 +646,7 @@ main {
   left: 40px;
   right: 10px;
   margin-top: 22px;
-  background: var(--azul);
+  background: var(--oscuro);
   color: white;
   font-size: 12px;
   padding: 6px 8px;
@@ -673,9 +674,9 @@ main {
 }
 
 .pestana.activa {
-  background: var(--azul-medio);
+  background: var(--verde-oscuro);
   color: white;
-  border-color: var(--azul-medio);
+  border-color: var(--verde-oscuro);
 }
 
 .archivo {
@@ -722,7 +723,7 @@ main {
 
 .dato b {
   font-size: 14px;
-  color: var(--azul);
+  color: var(--oscuro);
 }
 
 .unidad-datos {
@@ -747,7 +748,7 @@ main {
 
 .texto-ficha h4 {
   margin: 8px 0 3px;
-  color: var(--azul);
+  color: var(--oscuro);
   font-size: 13px;
 }
 
@@ -778,7 +779,7 @@ a.boton {
 
 .orden button:hover {
   background: var(--fondo);
-  color: var(--azul);
+  color: var(--oscuro);
 }
 
 /* ficha de una zona */
@@ -817,7 +818,7 @@ a.boton {
 }
 
 .subtitulo-ficha {
-  color: var(--azul);
+  color: var(--oscuro);
   margin: 14px 0 6px;
   font-size: 13px;
 }
@@ -838,7 +839,7 @@ a.boton {
 .mapa-ficha b {
   display: block;
   margin-bottom: 4px;
-  color: var(--azul);
+  color: var(--oscuro);
 }
 
 .mini {
@@ -870,4 +871,29 @@ a.boton {
 
 .mini .leaflet-image-layer {
   image-rendering: pixelated;
+}
+
+.etiqueta-plancha {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-weight: bold;
+  font-size: 13px;
+  color: var(--verde-oscuro);
+  text-shadow: 0 0 3px white, 0 0 3px white;
+}
+
+.etiqueta-plancha::before {
+  display: none;
+}
+
+.leaflet-popup-content a.boton {
+  color: white;
+  margin-top: 6px;
+}
+
+#listaAnexos h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  color: var(--verde-oscuro);
 }
