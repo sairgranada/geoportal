@@ -726,12 +726,14 @@ function abrirZona(zona) {
   }
   html += "<tr><td>Tipo</td><td>" + p.tipo + "</td></tr>";
   html += "<tr><td>Calidad de la serie</td><td>" + p.calidad + "</td></tr>";
-  html += "<tr><td>Pendiente</td><td>" + p.pendiente + "</td></tr>";
-  html += "<tr><td>Unidad geológica</td><td>" + p.unidad + "</td></tr>";
-  html += "<tr><td>Puntos SIMMA</td><td>" + p.simma + "</td></tr>";
+  html += "<tr><td>Pendiente e índice C</td><td>" + p.pendiente + "</td></tr>";
+  html += "<tr><td>Unidad y cobertura</td><td>" + p.unidad + "</td></tr>";
+  html += "<tr><td>Velocidad LOS ascendente</td><td>" + p.vel_asc + "</td></tr>";
+  html += "<tr><td>Tendencia de la serie</td><td>" + p.tendencia + "</td></tr>";
+  html += "<tr><td>Eventos SIMMA</td><td>" + p.eventos + "</td></tr>";
   html += "<tr><td>Polígonos</td><td>" + capas.length + "</td></tr>";
   html += "</table>";
-  abrirDetalle("Zona " + zona, p.municipio + " (" + p.departamento + "), " + p.ladera, html + htmlMapasFicha());
+  abrirDetalle("Zona " + zona, p.municipio + " (" + p.departamento + "), ladera al " + p.ladera_pdf.toLowerCase(), html + htmlMapasFicha());
   document.getElementById("detalle").classList.add("ficha-zona");
   dibujarMapasFicha(capas);
   botonPdf(zona);
