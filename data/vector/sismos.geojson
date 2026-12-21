@@ -1,0 +1,30 @@
+{
+"type": "FeatureCollection",
+"name": "sismos",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "time": "2026-07-26T02:13:46.363Z", "mag": 4.6, "depth": 10.0, "place": "19 km WNW of Ubalá, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -72.7048, 4.8056 ] } },
+{ "type": "Feature", "properties": { "time": "2026-04-12T21:00:36.254Z", "mag": 4.6, "depth": 10.0, "place": "6 km E of Chita, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -72.4159, 6.1979 ] } },
+{ "type": "Feature", "properties": { "time": "2025-12-10T08:27:08.561Z", "mag": 5.5, "depth": 164.124, "place": "5 km WNW of Cepitá, Colombia", "tipo": "Intermedio (≥ 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.0156, 6.7742 ] } },
+{ "type": "Feature", "properties": { "time": "2025-06-23T09:18:46.390Z", "mag": 4.5, "depth": 10.0, "place": "11 km NE of Medina, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.2685, 4.5768 ] } },
+{ "type": "Feature", "properties": { "time": "2025-06-09T12:03:48.706Z", "mag": 4.5, "depth": 10.0, "place": "13 km NE of Paratebueno, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.1153, 4.4519 ] } },
+{ "type": "Feature", "properties": { "time": "2025-06-08T22:43:22.289Z", "mag": 4.8, "depth": 10.0, "place": "15 km WSW of Barranca de Upía, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.0916, 4.5116 ] } },
+{ "type": "Feature", "properties": { "time": "2025-06-08T17:45:12.875Z", "mag": 4.5, "depth": 10.0, "place": "2 km WSW of Paratebueno, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.2403, 4.3699 ] } },
+{ "type": "Feature", "properties": { "time": "2025-06-08T16:30:58.151Z", "mag": 4.9, "depth": 10.0, "place": "8 km SSE of Medina, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.328, 4.4323 ] } },
+{ "type": "Feature", "properties": { "time": "2025-06-08T13:37:18.982Z", "mag": 4.7, "depth": 10.0, "place": "1 km ENE of Paratebueno, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.1981, 4.3802 ] } },
+{ "type": "Feature", "properties": { "time": "2025-06-08T13:08:05.797Z", "mag": 6.3, "depth": 9.0, "place": "15 km NE of Paratebueno, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.1248, 4.4852 ] } },
+{ "type": "Feature", "properties": { "time": "2024-08-20T06:52:35.662Z", "mag": 4.5, "depth": 10.0, "place": "18 km NW of Ubalá, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -72.6496, 4.8749 ] } },
+{ "type": "Feature", "properties": { "time": "2024-04-02T23:16:51.102Z", "mag": 4.9, "depth": 10.0, "place": "13 km N of Yopal, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -72.3758, 5.4555 ] } },
+{ "type": "Feature", "properties": { "time": "2024-01-21T17:19:48.289Z", "mag": 5.0, "depth": 154.112, "place": "6 km WNW of Cepitá, Colombia", "tipo": "Intermedio (≥ 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.0286, 6.7852 ] } },
+{ "type": "Feature", "properties": { "time": "2023-11-10T07:48:04.471Z", "mag": 4.5, "depth": 10.0, "place": "8 km N of Cumaral, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.4809, 4.3431 ] } },
+{ "type": "Feature", "properties": { "time": "2023-09-18T10:02:53.538Z", "mag": 4.5, "depth": 10.0, "place": "14 km NW of Cubará, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -72.1931, 7.102 ] } },
+{ "type": "Feature", "properties": { "time": "2023-09-14T07:01:04.008Z", "mag": 5.1, "depth": 158.809, "place": "7 km WNW of Cepitá, Colombia", "tipo": "Intermedio (≥ 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.0327, 6.7906 ] } },
+{ "type": "Feature", "properties": { "time": "2023-08-18T01:15:26.559Z", "mag": 5.0, "depth": 10.0, "place": "10 km N of Cumaral, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.485, 4.3633 ] } },
+{ "type": "Feature", "properties": { "time": "2023-08-17T17:17:17.698Z", "mag": 5.6, "depth": 10.0, "place": "3 km E of Restrepo, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.5289, 4.258 ] } },
+{ "type": "Feature", "properties": { "time": "2023-08-17T17:04:48.770Z", "mag": 6.1, "depth": 10.0, "place": "10 km E of El Calvario, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.6199, 4.3463 ] } },
+{ "type": "Feature", "properties": { "time": "2023-05-28T15:45:57.185Z", "mag": 5.2, "depth": 163.809, "place": "1 km W of Aratoca, Colombia", "tipo": "Intermedio (≥ 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.0303, 6.6964 ] } },
+{ "type": "Feature", "properties": { "time": "2023-03-10T09:18:40.733Z", "mag": 5.4, "depth": 160.432, "place": "4 km NNW of Aratoca, Colombia", "tipo": "Intermedio (≥ 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.027, 6.7308 ] } },
+{ "type": "Feature", "properties": { "time": "2023-02-16T22:19:01.256Z", "mag": 4.5, "depth": 35.0, "place": "27 km S of Puerto Berr?o, Colombia", "tipo": "Superficial (< 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -74.4491, 6.2484 ] } },
+{ "type": "Feature", "properties": { "time": "2023-02-15T13:04:09.720Z", "mag": 5.2, "depth": 158.822, "place": "5 km WNW of Cepitá, Colombia", "tipo": "Intermedio (≥ 50 km)" }, "geometry": { "type": "Point", "coordinates": [ -73.0236, 6.7659 ] } }
+]
+}
