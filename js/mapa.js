@@ -2,6 +2,9 @@
 
 const mapa = L.map("mapa", { zoomControl: false }).setView([6.1, -73.45], 9);
 L.control.zoom({ position: "topright" }).addTo(mapa);
+// los popups se corren para no quedar debajo del boton del mapa base
+L.Popup.prototype.options.autoPanPaddingTopLeft = L.point(10, 70);
+L.Popup.prototype.options.autoPanPaddingBottomRight = L.point(10, 20);
 mapa.createPane("rasters").style.zIndex = 350;
 mapa.createPane("zonas").style.zIndex = 450;
 
@@ -53,6 +56,16 @@ let lluvia = null;
 const poligonosZona = {};
 let stacksCubo = [];
 const metas = {};
+
+// pantalla de celular
+function esCelular() {
+  return window.innerWidth <= 700;
+}
+
+// numero con decimales fijos y coma
+function fijo(x, n) {
+  return x.toFixed(n).replace(".", ",");
+}
 
 function coma(x) {
   return String(x).replace(".", ",");

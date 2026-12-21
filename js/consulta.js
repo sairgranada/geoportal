@@ -34,6 +34,10 @@ function valorEn(capa, lat, lon) {
 }
 
 mapa.on("click", function (evento) {
+  // en celular se cierra el panel para ver lo que se toco
+  if (esCelular()) {
+    document.getElementById("panel").classList.add("cerrado");
+  }
   const lat = evento.latlng.lat;
   const lon = evento.latlng.lng;
   let texto = "";

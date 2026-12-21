@@ -18,6 +18,7 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   color: var(--texto);
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -896,4 +897,157 @@ a.boton {
   margin: 12px 0 4px;
   font-size: 13px;
   color: var(--verde-oscuro);
+}
+
+/* leyenda comun de las graficas */
+.leyenda-comun {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  font-size: 12px;
+  margin: 2px 0 10px;
+}
+
+.simbolo {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.simbolo.punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color);
+}
+
+.simbolo.linea {
+  width: 22px;
+  height: 3px;
+  background: var(--color);
+}
+
+.simbolo.triangulo {
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 10px solid var(--color);
+}
+
+/* celular */
+@media (max-width: 700px) {
+  header {
+    height: 52px;
+    gap: 8px;
+  }
+
+  .marca {
+    padding: 0 8px;
+  }
+
+  .marca img {
+    height: 34px;
+  }
+
+  .titulo h1 {
+    font-size: 14px;
+  }
+
+  main {
+    flex-direction: column;
+    position: relative;
+  }
+
+  #barra {
+    box-sizing: border-box;
+    height: calc(58px + env(safe-area-inset-bottom));
+    flex: none;
+    padding-bottom: env(safe-area-inset-bottom);
+    order: 2;
+    width: 100%;
+    flex-direction: row;
+    padding-top: 0;
+    border-right: none;
+    border-top: 1px solid var(--borde);
+  }
+
+  .herramienta {
+    flex: 1;
+    padding: 7px 0;
+    font-size: 10px;
+    border-left: none;
+    border-top: 3px solid transparent;
+  }
+
+  .herramienta.activa {
+    border-top-color: var(--verde);
+  }
+
+  #panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(58px + env(safe-area-inset-bottom));
+    width: auto;
+    height: 55%;
+    z-index: 1500;
+    border-right: none;
+    border-top: 3px solid var(--verde);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+    transition: none;
+  }
+
+  #panel.cerrado {
+    display: none;
+  }
+
+  #cerrarPanel {
+    transform: rotate(-90deg);
+  }
+
+  #estado {
+    display: none;
+  }
+
+  #detalle {
+    bottom: 0;
+    height: 70%;
+    min-height: 0;
+  }
+
+  #detalle.ficha-zona {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .cuerpo-detalle {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  #graficas {
+    overflow: visible;
+  }
+
+  .datos {
+    border-left: none;
+    overflow: visible;
+  }
+
+  #detalle.ficha-zona .datos-clave {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* en iPhone la letra menor de 16px hace zoom al escribir */
+  input[type="text"] {
+    font-size: 16px;
+  }
+
+  .leaflet-control-zoom {
+    display: none;
+  }
 }

@@ -1,9 +1,14 @@
 // listas, busqueda, barra lateral y apendices
 
+// para buscar sin importar tildes ni mayusculas
+function sinTildes(texto) {
+  return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 function tarjetaZona(lista, zona, detalle, valor) {
   const tarjeta = document.createElement("div");
   tarjeta.className = "tarjeta";
-  tarjeta.dataset.texto = (zona + " " + detalle).toLowerCase();
+  tarjeta.dataset.texto = sinTildes(zona + " " + detalle);
   tarjeta.innerHTML = "<div><b>" + zona + "</b><span>" + detalle + "</span></div><em>" + valor + "</em>";
   tarjeta.addEventListener("click", function () { abrirZona(zona); });
   lista.appendChild(tarjeta);
@@ -43,7 +48,7 @@ function armarListas() {
 }
 
 document.getElementById("filtroZonas").addEventListener("input", function () {
-  const filtro = this.value.toLowerCase();
+  const filtro = sinTildes(this.value);
   document.querySelectorAll("#vista-zonas .tarjeta").forEach(function (t) {
     if (t.dataset.texto.indexOf(filtro) === -1) {
       t.style.display = "none";
@@ -56,7 +61,7 @@ document.getElementById("filtroZonas").addEventListener("input", function () {
 document.getElementById("buscar").addEventListener("change", function () {
   const texto = this.value.trim();
   cabeceras.forEach(function (c) {
-    if (c.properties.nombre.toLowerCase() === texto.toLowerCase()) {
+    if (sinTildes(c.properties.nombre) === sinTildes(texto)) {
       mapa.setView([c.geometry.coordinates[1], c.geometry.coordinates[0]], 13);
     }
   });

@@ -35,7 +35,7 @@ function limpiarGraficas() {
 }
 
 // agrega un panel con su titulo y series
-function panel(titulo, series, rangoX) {
+function panel(titulo, series, rangoX, pie) {
   const caja = document.createElement("div");
   caja.className = "panel-grafica";
   caja.innerHTML = "<canvas></canvas>";
@@ -49,6 +49,8 @@ function panel(titulo, series, rangoX) {
       plugins: {
         title: { display: true, text: titulo, align: "start", color: "#3c3c3b", font: { size: 12, weight: "bold" },
           padding: { top: 2, bottom: 2 } },
+        subtitle: { display: Boolean(pie), text: pie || "", position: "bottom", align: "end", color: "#3c3c3b",
+          font: { size: 10.5 }, padding: { top: 4 } },
         legend: { position: "top", align: "end", labels: { usePointStyle: true, font: { size: 11 }, generateLabels: simbolos } },
         tooltip: {
           callbacks: {
@@ -56,7 +58,14 @@ function panel(titulo, series, rangoX) {
               return items[0].parsed.x.toFixed(2).replace(".", ",");
             },
             label: function (item) {
-              return item.dataset.label + ": " + item.parsed.y.toFixed(1).replace(".", ",");
+              if (item.dataset.textos) {
+                return item.dataset.textos[item.dataIndex];
+              }
+              let nombre = item.dataset.label;
+              if (nombre === "") {
+                nombre = "mm";
+              }
+              return nombre + ": " + item.parsed.y.toFixed(1).replace(".", ",");
             }
           }
         }
@@ -84,7 +93,8 @@ function panel(titulo, series, rangoX) {
 
 // en la leyenda las series de linea salen con raya y las de puntos con punto
 function simbolos(chart) {
-  const items = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+  const todos = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+  const items = todos.filter(function (item) { return item.text !== ""; });
   items.forEach(function (item) {
     const serie = chart.data.datasets[item.datasetIndex];
     if (serie.type === "line") {
@@ -97,6 +107,15 @@ function simbolos(chart) {
     }
   });
   return items;
+}
+
+// igual que puntos pero deja los vacios para cortar la linea
+function conVacios(fechas, valores) {
+  const lista = [];
+  for (let i = 0; i < fechas.length; i++) {
+    lista.push({ x: anioDecimal(fechas[i]), y: valores[i] });
+  }
+  return lista;
 }
 
 function rango(listas) {
@@ -132,4 +151,16 @@ function linea(nombre, datos, color, punteada) {
 function barrasLluvia(datos) {
   return { type: "bar", label: "Lluvia mensual de la cuenca", data: datos,
     backgroundColor: "rgba(68, 114, 196, 0.45)", barThickness: 4 };
+}
+
+// leyenda comun debajo de las graficas, como en las figuras del notebook
+function leyendaComun(items) {
+  const caja = document.createElement("div");
+  caja.className = "leyenda-comun";
+  let html = "";
+  items.forEach(function (it) {
+    html += "<span><i class='simbolo " + it[0] + "' style='--color:" + it[1] + "'></i>" + it[2] + "</span>";
+  });
+  caja.innerHTML = html;
+  document.getElementById("graficas").appendChild(caja);
 }

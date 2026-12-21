@@ -39,6 +39,10 @@ Promise.all([
     });
   });
   aplicarOrden();
+  // en celular el panel arranca cerrado para ver el mapa
+  if (esCelular()) {
+    document.getElementById("panel").classList.add("cerrado");
+  }
   mapa.fitBounds(capasMapa.cuenca.getBounds());
   mapa.setMaxBounds(capasMapa.cuenca.getBounds().pad(1));
   actualizarLeyenda();

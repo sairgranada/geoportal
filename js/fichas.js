@@ -71,6 +71,9 @@ function dibujarMapasFicha(capas) {
 }
 
 function abrirDetalle(titulo, subtitulo, html) {
+  if (esCelular()) {
+    document.getElementById("panel").classList.add("cerrado");
+  }
   minis.forEach(function (m) { m.remove(); });
   minis = [];
   document.getElementById("detalle").classList.remove("ficha-zona");
@@ -210,7 +213,11 @@ function abrirEstacion(nombre) {
     html += "<tr><td>InSAR</td><td>" + coma(p.insar) + " mm/año</td></tr>";
     html += "<tr><td>Diferencia</td><td>" + coma(p.dif) + " mm/año</td></tr></table>";
   }
-  abrirDetalle("Estación GNSS " + nombre, "Registro de " + coma(p.anios) + " años (" + p.dias + " días)", html);
+  let anios = " años";
+  if (p.anios === 1) {
+    anios = " año";
+  }
+  abrirDetalle("Estación GNSS " + nombre, "Registro de " + coma(p.anios) + anios + " (" + p.dias + " días)", html);
   botonPdf(nombre);
 
   fetch("data/series/gnss_" + nombre + ".json").then(function (r) {
@@ -219,40 +226,100 @@ function abrirEstacion(nombre) {
     }
     return r.json();
   }).then(function (s) {
-    const listas = [];
-    const componentes = [["este", "Este (mm)", p.este], ["norte", "Norte (mm)", p.norte], ["vertical", "Vertical (mm)", p.vertical]];
-    const insar = [];
-    const ins = insarSitios[nombre];
-    if (ins && ins.descendente) {
-      insar.push(linea("InSAR descendente", puntos(ins.descendente.fecha, ins.descendente.mm), AZUL, false));
-    }
-    if (ins && ins.ascendente) {
-      insar.push(linea("InSAR ascendente", puntos(ins.ascendente.fecha, ins.ascendente.mm), NARANJA, false));
-    }
-    componentes.forEach(function (c) {
-      listas.push(puntos(s.fecha, s[c[0]]));
-    });
-    insar.forEach(function (i) { listas.push(i.data); });
-    const r = rango(listas);
-    componentes.forEach(function (c, i) {
-      const datos = listas[i];
-      const series = [dispersion("Posición diaria", datos, GRIS)];
-      if (s.recta) {
-        series.push(linea("Velocidad " + coma(c[2]) + " mm/año", puntos(s.recta.fecha, s.recta[c[0]]), ROJO, false));
-      }
-      panel(c[1], series, r);
-    });
-    if (insar.length > 0) {
-      panel("LOS (mm)", insar, r);
-    }
-    let recta = "; la recta tiene la velocidad del modelo de SARI";
-    if (!s.recta) {
-      recta = "";
-    }
-    document.getElementById("notaGrafica").innerHTML = "<i>Nota.</i> Posición diaria desde el primer día del registro (Nevada Geodetic Laboratory, 2026)" + recta + ". InSAR en la línea de vista, referido a OAMU.";
+    dibujarEstacion(nombre, p, s);
   });
 }
 
 document.getElementById("cerrarDetalle").addEventListener("click", function () {
   document.getElementById("detalle").classList.add("oculto");
 });
+
+// graficas de la estacion como en las figuras del notebook 2 y 3
+function dibujarEstacion(nombre, p, s) {
+  const componentes = [["este", "Este (mm)"], ["norte", "Norte (mm)"], ["vertical", "Vertical (mm)"]];
+  const letras = ["A", "B", "C", "D"];
+  const listas = [];
+  componentes.forEach(function (c) {
+    listas.push(puntos(s.fecha, s[c[0]]));
+  });
+  const r = rango(listas);
+
+  componentes.forEach(function (c, i) {
+    const datos = listas[i];
+    const series = [dispersion("", datos, GRIS)];
+    if (s.modelo) {
+      const modelo = linea("", conVacios(s.modelo.fecha, s.modelo[c[0]]), ROJO, false);
+      modelo.pointRadius = 0;
+      modelo.borderWidth = 2;
+      modelo.order = -1;
+      series.push(modelo);
+    }
+    // sismos arriba de la grafica
+    if (s.sismos.length > 0) {
+      let mayor = -9999;
+      datos.forEach(function (d) { mayor = Math.max(mayor, d.y); });
+      const marcas = [];
+      const textos = [];
+      s.sismos.forEach(function (q) {
+        marcas.push({ x: anioDecimal(q.fecha), y: mayor + Math.abs(mayor) * 0.08 + 2 });
+        textos.push(q.fecha + ": M " + coma(q.mag) + " a " + q.dist + " km, " + q.lugar);
+      });
+      series.push({ type: "scatter", label: "", data: marcas, textos: textos, pointStyle: "triangle", rotation: 180,
+        pointRadius: 5, backgroundColor: NARANJA, borderColor: "#7a3b0a", borderWidth: 0.6 });
+    }
+    let pie = "";
+    if (s.velocidad && s.velocidad[c[0]]) {
+      const v = s.velocidad[c[0]];
+      pie = "v = " + fijo(v[0], 2) + " ± " + fijo(v[1], 2);
+      if (v[2] !== null) {
+        pie += "; MIDAS = " + fijo(v[2], 2) + " ± " + fijo(v[3], 2);
+      }
+    }
+    panel(letras[i] + "   " + c[1], series, r, pie);
+  });
+  const items = [["punto", GRIS, "Posición diaria"]];
+  if (s.modelo) {
+    items.push(["linea", ROJO, "Modelo ajustado"]);
+  }
+  if (s.sismos.length > 0) {
+    items.push(["triangulo", NARANJA, "Sismo en el radio de influencia"]);
+  }
+  leyendaComun(items);
+
+  // InSAR y GNSS en la linea de vista, como la figura del notebook 3
+  let nota = "<i>Nota.</i> Posición diaria del Nevada Geodetic Laboratory (2026), en mm desde el primer día, con el modelo de tendencia y ciclos anual y semestral; v: velocidad de SARI y MIDAS en mm/año, marco IGS20.";
+  if (s.los && s.los.gnss) {
+    const li = s.los.insar;
+    const lg = s.los.gnss;
+    const pi = puntos(li.fecha, li.mm);
+    const pg = puntos(lg.fecha, lg.mm);
+    const rl = rango([pi]);
+    const series = [];
+    series.push(dispersion("", pi, "rgba(68, 114, 196, 0.35)"));
+    const suave = linea("InSAR en el sitio: " + fijo(li.v, 1) + " mm/año", conVacios(li.fecha_suave, li.suave), AZUL, false);
+    suave.pointRadius = 0;
+    suave.borderWidth = 2.2;
+    series.push(suave);
+    series.push(linea("", puntos([li.fecha[0], li.fecha[li.fecha.length - 1]], li.recta), AZUL, true));
+    series.push(dispersion("", pg, "rgba(140, 140, 140, 0.3)"));
+    const mediana = linea("GNSS: " + fijo(lg.v, 1) + " mm/año", conVacios(lg.fecha_suave, lg.suave), "#000000", false);
+    mediana.pointRadius = 0;
+    mediana.borderWidth = 2.2;
+    series.push(mediana);
+    series.push(linea("", puntos([lg.fecha[0], lg.fecha[lg.fecha.length - 1]], lg.recta), "#000000", true));
+    panel("D   Desplazamiento LOS (mm)", series, rl, "");
+    nota += " En D, serie InSAR del sitio (azul) y GNSS en la línea de vista (gris; mediana móvil en negro), con sus tendencias. Positivo: acercamiento al satélite.";
+  } else {
+    const ins = insarSitios[nombre];
+    if (ins && ins.descendente) {
+      const serie = linea("InSAR descendente", puntos(ins.descendente.fecha, ins.descendente.mm), AZUL, false);
+      const insar = [serie];
+      if (ins.ascendente) {
+        insar.push(linea("InSAR ascendente", puntos(ins.ascendente.fecha, ins.ascendente.mm), NARANJA, false));
+      }
+      panel("D   Desplazamiento LOS (mm)", insar, rango([serie.data]), "");
+      nota += " En D, serie InSAR del sitio referida a OAMU; la estación no entró en la validación.";
+    }
+  }
+  document.getElementById("notaGrafica").innerHTML = nota;
+}
